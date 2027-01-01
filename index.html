@@ -93,14 +93,14 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .avatar-wrap { position: relative; flex-shrink: 0; cursor: pointer; }
     .avatar {
-      width: 52px; height: 52px; border-radius: 50%;
+      width: 50px; height: 50px; border-radius: 50%;
       border: 3px solid #fff;
       background: var(--accent-grad);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; overflow: hidden;
+      font-size: 20px; overflow: hidden;
       box-shadow: 0 0 0 2.5px var(--accent), var(--shadow-sm);
     }
     [data-theme="dark"] .avatar { border-color: #22122b; }
@@ -111,9 +111,11 @@
       border-radius: 999px; font-size: 11px; width: 20px; height: 20px;
       display: flex; align-items: center; justify-content: center;
     }
+    .brand-text { min-width: 0; }
     .brand-text h1 {
-      margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.1;
+      margin: 0; font-size: 1.18rem; font-weight: 700; line-height: 1.1;
       background: var(--accent-grad); -webkit-background-clip: text; color: transparent;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .brand-text p {
       margin: 3px 0 0; font-size: 0.72rem; color: var(--muted);
@@ -121,16 +123,16 @@
     }
     .sync-dot {
       width: 7px; height: 7px; border-radius: 50%;
-      background: var(--warn); display: inline-block;
+      background: var(--warn); display: inline-block; flex-shrink: 0;
     }
     .sync-dot.ok { background: var(--good); box-shadow: 0 0 6px var(--good); }
     .sync-dot.err { background: var(--bad); }
 
-    .header-actions { display: flex; gap: 7px; }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .icon-btn {
-      width: 40px; height: 40px; border-radius: 14px;
+      width: 38px; height: 38px; border-radius: 13px;
       border: 1.5px solid var(--border); background: var(--card);
-      color: var(--text); font-size: 1.05rem; cursor: pointer;
+      color: var(--text); font-size: 1rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       box-shadow: var(--shadow-sm); backdrop-filter: blur(8px);
     }
@@ -291,6 +293,7 @@
       font-family: "Fredoka", sans-serif;
       font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em;
       color: var(--accent);
+      text-transform: uppercase;
     }
     .rc-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
     .rc-dash {
@@ -326,7 +329,7 @@
       );
       opacity: 0.65;
     }
-    .rc-foot { text-align: center; font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+    .rc-foot { text-align: center; font-size: 0.68rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
 
     .dock-wrap {
       position: fixed; bottom: 12px; left: 0; right: 0;
@@ -365,7 +368,11 @@
       border-radius: 26px; padding: 20px; border: 2px solid var(--border);
       box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto;
     }
-    .modal h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .modal h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .modal-sec {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin: 10px 0 6px;
+    }
     .field { margin-bottom: 11px; }
     .field label { display: block; font-size: 0.74rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select {
@@ -375,7 +382,7 @@
       font-weight: 700; outline: none;
     }
 
-    /* EXCEL-STYLE TABLE GRID FOR ADD EXPENSE */
+    /* EXCEL-STYLE TABLE GRID */
     .sheet-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -384,7 +391,7 @@
       overflow: hidden;
       background: var(--border);
       gap: 1.5px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .sheet-cell {
       background: var(--card-solid);
@@ -393,7 +400,7 @@
       min-width: 0;
     }
     .sheet-cell label {
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -411,9 +418,9 @@
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
-      padding: 11px 10px;
+      padding: 10px;
       outline: none;
-      min-height: 44px;
+      min-height: 42px;
     }
     .sheet-cell input:focus,
     .sheet-cell select:focus {
@@ -422,8 +429,20 @@
     }
     .sheet-cell input.amt-input {
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
+
+    .check-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; color: var(--text);
+      background: var(--card-soft); border: 1.5px solid var(--border);
+      padding: 10px 12px; border-radius: 14px; margin: 10px 0 6px;
+      cursor: pointer;
+    }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+    .mini-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .mini-actions .btn { flex: 1; font-size: 0.78rem; padding: 9px 10px; }
 
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .modal-actions .btn { flex: 1; padding: 12px; }
@@ -451,13 +470,14 @@
           <div class="avatar-badge">📸</div>
         </div>
         <div class="brand-text">
-          <h1>Sarah &amp; Nath</h1>
+          <h1 id="brandTitle">Sarah &amp; Nath</h1>
           <p id="syncStatusBtn" title="Tap to see sync details"><span class="sync-dot" id="syncDot"></span><span id="syncText">Connecting…</span></p>
         </div>
       </div>
       <input type="file" id="logoInput" accept="image/*" class="hidden" />
       <div class="header-actions">
         <button class="icon-btn" id="refreshBtn" title="Sync now">🔄</button>
+        <button class="icon-btn" id="settingsBtn" title="Edit budgets & settings">⚙️</button>
         <button class="icon-btn" id="themeBtn" title="Switch PB / Marceline theme">🌙</button>
       </div>
     </div>
@@ -477,7 +497,7 @@
 
       <div class="card hero-card">
         <div class="card-title">
-          <span id="poolLabel">✨ Monthly Pool (₱5k × 2 each)</span>
+          <span id="poolLabel">✨ Monthly Pool</span>
           <button class="btn small hero-add" id="openExpBtn">+ Expense</button>
         </div>
         <div class="hero-grid">
@@ -538,7 +558,7 @@
         <div class="receipt">
           <div class="rc-head">
             <div class="rc-photo" id="rcAvatar">👑🦇</div>
-            <div class="rc-shop">SARAH &amp; NATH</div>
+            <div class="rc-shop" id="rcShop">SARAH &amp; NATH</div>
             <div class="rc-sub" id="rcDate">Jan 5 – Feb 4, 2027</div>
           </div>
 
@@ -590,8 +610,8 @@
           <label for="eCat">Category</label>
           <select id="eCat">
             <option value="Food">Food</option>
-            <option value="Rent">Rent (₱11k)</option>
-            <option value="Utilities">Utilities (₱3k)</option>
+            <option value="Rent">Rent</option>
+            <option value="Utilities">Utilities</option>
             <option value="Other">Other</option>
           </select>
         </div>
@@ -600,23 +620,19 @@
           <input id="eDesc" placeholder="Groceries, Grab…" />
         </div>
         <div class="sheet-cell">
-          <label for="eAmt">Amount (₱)</label>
+          <label for="eAmt">Amount</label>
           <input id="eAmt" class="amt-input" type="number" step="0.01" inputmode="decimal" placeholder="0.00" />
         </div>
         <div class="sheet-cell">
           <label for="eCut">Cut-Off</label>
           <select id="eCut">
-            <option value="c1">C1 (5th–19th)</option>
-            <option value="c2">C2 (20th–4th)</option>
+            <option value="c1">Cut-Off 1</option>
+            <option value="c2">Cut-Off 2</option>
           </select>
         </div>
         <div class="sheet-cell">
           <label for="eWho">Paid By</label>
-          <select id="eWho">
-            <option value="Sarah">Sarah</option>
-            <option value="Nath">Nath</option>
-            <option value="Shared">Shared Pool</option>
-          </select>
+          <select id="eWho"></select>
         </div>
       </div>
       <div class="modal-actions">
@@ -631,11 +647,93 @@
     <div class="modal">
       <h2>Spend from Vault 🛍️</h2>
       <div class="field"><label>What did we buy / pay for?</label><input id="vDesc" placeholder="e.g., Date night, Emergency" /></div>
-      <div class="field"><label>Amount (₱)</label><input id="vAmt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+      <div class="field"><label>Amount</label><input id="vAmt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
       <div class="field"><label>Date</label><input id="vDate" type="date" /></div>
       <div class="modal-actions">
         <button class="btn secondary" data-close="vaultModal">Cancel</button>
         <button class="btn" id="saveVaultBtn">Record Spend</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal">
+      <h2>⚙️ Budget Settings</h2>
+
+      <div class="modal-sec">Profile &amp; Currency</div>
+      <div class="sheet-grid">
+        <div class="sheet-cell">
+          <label for="sP1">Partner 1</label>
+          <input id="sP1" placeholder="Sarah" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sP2">Partner 2</label>
+          <input id="sP2" placeholder="Nath" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sCurrency">Currency Symbol</label>
+          <input id="sCurrency" placeholder="₱" maxlength="4" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sCycleInfo">Editing Month</label>
+          <input id="sCycleInfo" disabled style="color:var(--muted);" />
+        </div>
+      </div>
+
+      <div class="modal-sec">Budgets &amp; Pool (Active Month)</div>
+      <div class="sheet-grid">
+        <div class="sheet-cell">
+          <label for="sPoolC1">Pool — Cut-Off 1</label>
+          <input id="sPoolC1" class="amt-input" type="number" inputmode="decimal" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sPoolC2">Pool — Cut-Off 2</label>
+          <input id="sPoolC2" class="amt-input" type="number" inputmode="decimal" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sRent">Rent (Monthly)</label>
+          <input id="sRent" class="amt-input" type="number" inputmode="decimal" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sUtil">Utilities (Monthly)</label>
+          <input id="sUtil" class="amt-input" type="number" inputmode="decimal" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sFoodC1">Food — Cut-Off 1</label>
+          <input id="sFoodC1" class="amt-input" type="number" inputmode="decimal" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sFoodC2">Food — Cut-Off 2</label>
+          <input id="sFoodC2" class="amt-input" type="number" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="modal-sec">Cut-Off Start Days</div>
+      <div class="sheet-grid">
+        <div class="sheet-cell">
+          <label for="sC1Day">Cut-Off 1 Day</label>
+          <input id="sC1Day" type="number" min="1" max="28" inputmode="numeric" />
+        </div>
+        <div class="sheet-cell">
+          <label for="sC2Day">Cut-Off 2 Day</label>
+          <input id="sC2Day" type="number" min="2" max="28" inputmode="numeric" />
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="sApplyDefaults" checked />
+        <span>Also use these amounts as the default for new months</span>
+      </label>
+
+      <div class="mini-actions">
+        <button class="btn secondary small" id="exportBtn">📥 Backup JSON</button>
+        <button class="btn secondary small" id="forcePullBtn">☁️ Refresh Cloud</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn secondary" data-close="settingsModal">Cancel</button>
+        <button class="btn" id="saveSettingsBtn">Save Settings</button>
       </div>
     </div>
   </div>
@@ -655,10 +753,32 @@
     });
 
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const pad2 = n => String(n).padStart(2, "0");
 
-    function pad2(n) { return String(n).padStart(2, "0"); }
+    const DEFAULT_SETTINGS = () => ({
+      partner1: "Sarah",
+      partner2: "Nath",
+      currency: "₱",
+      c1StartDay: 5,
+      c2StartDay: 20,
+      defaultPoolC1: 10000,
+      defaultPoolC2: 10000,
+      defaultRent: 11000,
+      defaultUtil: 3000,
+      defaultFoodC1: 3000,
+      defaultFoodC2: 3000
+    });
 
-    function buildCycleObj(year, monthIndex) {
+    function ensureSettings() {
+      state.settings = { ...DEFAULT_SETTINGS(), ...(state.settings || {}) };
+      return state.settings;
+    }
+
+    function buildCycleObj(year, monthIndex, s = DEFAULT_SETTINGS()) {
+      const c1Day = Math.min(28, Math.max(1, parseInt(s.c1StartDay, 10) || 5));
+      const c2Day = Math.min(28, Math.max(c1Day + 1, parseInt(s.c2StartDay, 10) || 20));
+      const c1End = c2Day - 1;
+      const c2End = c1Day > 1 ? c1Day - 1 : 28;
       const nextDate = new Date(year, monthIndex + 1, 1);
       const ny = nextDate.getFullYear();
       const nm = nextDate.getMonth();
@@ -669,15 +789,18 @@
         id,
         year,
         monthIndex,
-        startDate: `${year}-${pad2(monthIndex + 1)}-05`,
-        c2StartDate: `${year}-${pad2(monthIndex + 1)}-20`,
-        endDate: `${ny}-${pad2(nm + 1)}-04`,
-        label: `${mName} 5 – ${nmName} 4, ${ny}`,
-        c1Label: `${mName} 5 – ${mName} 19`,
-        c2Label: `${mName} 20 – ${nmName} 4`,
-        poolC1: 10000, poolC2: 10000,
-        rentBudget: 11000, utilBudget: 3000,
-        foodBudgetC1: 3000, foodBudgetC2: 3000,
+        startDate: `${year}-${pad2(monthIndex + 1)}-${pad2(c1Day)}`,
+        c2StartDate: `${year}-${pad2(monthIndex + 1)}-${pad2(c2Day)}`,
+        endDate: `${ny}-${pad2(nm + 1)}-${pad2(c2End)}`,
+        label: `${mName} ${c1Day} – ${nmName} ${c2End}, ${ny}`,
+        c1Label: `${mName} ${c1Day} – ${mName} ${c1End}`,
+        c2Label: `${mName} ${c2Day} – ${nmName} ${c2End}`,
+        poolC1: Number(s.defaultPoolC1) || 10000,
+        poolC2: Number(s.defaultPoolC2) || 10000,
+        rentBudget: Number(s.defaultRent) || 11000,
+        utilBudget: Number(s.defaultUtil) || 3000,
+        foodBudgetC1: Number(s.defaultFoodC1) || 3000,
+        foodBudgetC2: Number(s.defaultFoodC2) || 3000,
         expenses: [],
         paidBills: { electric: false, wifi: false, rent: false, water: false }
       };
@@ -697,26 +820,29 @@
 
     function defaultDateForCycle(cyc, view) {
       const now = today();
+      const s = ensureSettings();
       const { y, m } = parseCycleYM(cyc);
-      const start = cyc.startDate || `${y}-${pad2(m + 1)}-05`;
-      const c2Start = cyc.c2StartDate || `${y}-${pad2(m + 1)}-20`;
+      const start = cyc.startDate || `${y}-${pad2(m + 1)}-${pad2(s.c1StartDay)}`;
+      const c2Start = cyc.c2StartDate || `${y}-${pad2(m + 1)}-${pad2(s.c2StartDay)}`;
       const nextDate = new Date(y, m + 1, 1);
-      const end = cyc.endDate || `${nextDate.getFullYear()}-${pad2(nextDate.getMonth() + 1)}-04`;
+      const end = cyc.endDate || `${nextDate.getFullYear()}-${pad2(nextDate.getMonth() + 1)}-${pad2(Math.max(1, s.c1StartDay - 1))}`;
       if (now >= start && now <= end) return now;
       return view === "c2" ? c2Start : start;
     }
 
     function cutOffFromDate(dateStr) {
+      const s = ensureSettings();
       const day = parseInt((dateStr || "").split("-")[2], 10);
       if (isNaN(day)) return "c1";
-      return (day >= 5 && day <= 19) ? "c1" : "c2";
+      return (day >= s.c1StartDay && day < s.c2StartDay) ? "c1" : "c2";
     }
 
     const DEFAULT_STATE = () => ({
       updatedAt: "",
       logo: "",
+      settings: DEFAULT_SETTINGS(),
       activeCycleId: "2027-01",
-      cycles: [buildCycleObj(2027, 0)],
+      cycles: [buildCycleObj(2027, 0, DEFAULT_SETTINGS())],
       vaultDeposits: [],
       vaultSpends: []
     });
@@ -729,7 +855,10 @@
     let receiptText = "";
 
     const $ = id => document.getElementById(id);
-    const fmt = n => "₱" + Number(n || 0).toLocaleString("en-PH", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const fmt = n => {
+      const cur = (state.settings && state.settings.currency) || "₱";
+      return cur + Number(n || 0).toLocaleString("en-PH", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    };
     const today = () => new Date().toISOString().slice(0, 10);
 
     function toast(msg) {
@@ -750,7 +879,10 @@
         const raw = localStorage.getItem(LOCAL_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.cycles) && parsed.cycles.length) state = parsed;
+          if (parsed && Array.isArray(parsed.cycles) && parsed.cycles.length) {
+            state = parsed;
+            ensureSettings();
+          }
         }
       } catch (e) {}
     }
@@ -787,7 +919,10 @@
         if (rows && rows[0] && rows[0].data && Array.isArray(rows[0].data.cycles) && rows[0].data.cycles.length) {
           const remote = rows[0].data;
           if (!state.updatedAt || (remote.updatedAt && remote.updatedAt > state.updatedAt)) {
-            state = remote; saveLocal(); render();
+            state = remote;
+            ensureSettings();
+            saveLocal();
+            render();
           }
           setSyncStatus("ok", "Synced live", "Connected to Supabase ✅");
         } else {
@@ -803,9 +938,23 @@
     const activeCycle = () => state.cycles.find(c => c.id === state.activeCycleId) || state.cycles[0];
 
     function render() {
+      const s = ensureSettings();
+      const coupleName = `${s.partner1} & ${s.partner2}`;
+      $("brandTitle").textContent = coupleName;
+      $("rcShop").textContent = coupleName.toUpperCase();
+
       const avHtml = state.logo ? `<img src="${state.logo}" alt="Logo" />` : "👑🦇";
       $("avatarEl").innerHTML = avHtml;
       $("rcAvatar").innerHTML = avHtml;
+
+      $("eWho").innerHTML = `
+        <option value="${s.partner1}">${s.partner1}</option>
+        <option value="${s.partner2}">${s.partner2}</option>
+        <option value="Shared">Shared Pool</option>`;
+
+      $("eCut").innerHTML = `
+        <option value="c1">C1 (${s.c1StartDay}th–${s.c2StartDay - 1}th)</option>
+        <option value="c2">C2 (${s.c2StartDay}th–${Math.max(1, s.c1StartDay - 1)}th)</option>`;
 
       $("cycleSelect").innerHTML = state.cycles.map(c =>
         `<option value="${c.id}" ${c.id === state.activeCycleId ? "selected" : ""}>${c.label}</option>`
@@ -815,21 +964,21 @@
       const exps = cyc.expenses || [];
       const viewExps = currentView === "all" ? exps : exps.filter(e => e.cut === currentView);
       const pool = currentView === "all" ? cyc.poolC1 + cyc.poolC2 : (currentView === "c1" ? cyc.poolC1 : cyc.poolC2);
-      const spent = viewExps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const spent = viewExps.reduce((sum, e) => sum + Number(e.amount || 0), 0);
       const totalPool = cyc.poolC1 + cyc.poolC2;
-      const totalSpent = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const totalSpent = exps.reduce((sum, e) => sum + Number(e.amount || 0), 0);
       const projSave = Math.max(0, totalPool - totalSpent);
 
       $("poolLabel").textContent = currentView === "all"
-        ? "✨ Monthly Pool (₱5k × 2 each)"
-        : (currentView === "c1" ? `✨ ${cyc.c1Label} (₱5k each)` : `✨ ${cyc.c2Label} (₱5k each)`);
+        ? `✨ Monthly Pool (${fmt(totalPool)})`
+        : (currentView === "c1" ? `✨ ${cyc.c1Label} (${fmt(cyc.poolC1)})` : `✨ ${cyc.c2Label} (${fmt(cyc.poolC2)})`);
       $("statPool").textContent = fmt(pool);
       $("statSpent").textContent = fmt(spent);
       $("statRem").textContent = fmt(pool - spent);
       $("statSave").textContent = fmt(projSave);
 
       const sumCat = (cat, cut = null) =>
-        exps.filter(e => e.cat === cat && (!cut || e.cut === cut)).reduce((s, e) => s + Number(e.amount || 0), 0);
+        exps.filter(e => e.cat === cat && (!cut || e.cut === cut)).reduce((sum, e) => sum + Number(e.amount || 0), 0);
 
       const facets = currentView === "all" ? [
         { name: "🏠 Rent (Monthly)", spent: sumCat("Rent"), budget: cyc.rentBudget },
@@ -889,8 +1038,8 @@
           </div>`).join("")
         : `<div class="empty">No expenses yet — tap <strong>+ Expense</strong> above! 💖</div>`;
 
-      const totalIn = (state.vaultDeposits || []).reduce((s, d) => s + Number(d.amount || 0), 0);
-      const totalOut = (state.vaultSpends || []).reduce((s, d) => s + Number(d.amount || 0), 0);
+      const totalIn = (state.vaultDeposits || []).reduce((sum, d) => sum + Number(d.amount || 0), 0);
+      const totalOut = (state.vaultSpends || []).reduce((sum, d) => sum + Number(d.amount || 0), 0);
       $("vaultIn").textContent = fmt(totalIn);
       $("vaultOut").textContent = fmt(totalOut);
       $("vaultBal").textContent = fmt(totalIn - totalOut);
@@ -904,10 +1053,10 @@
         : `<div class="empty">No locked savings yet. Tap <strong>Save Leftover</strong> in Receipt!</div>`;
 
       $("vaultSpends").innerHTML = (state.vaultSpends || []).length
-        ? state.vaultSpends.map(s => `
+        ? state.vaultSpends.map(sp => `
           <div class="list-item">
-            <div class="item-main"><div class="item-title">${s.desc}</div><div class="item-meta">${s.date}</div></div>
-            <div class="item-right"><div class="item-amt" style="color:var(--bad);">−${fmt(s.amount)}</div><button class="del-btn" data-del-vs="${s.id}">Delete</button></div>
+            <div class="item-main"><div class="item-title">${sp.desc}</div><div class="item-meta">${sp.date}</div></div>
+            <div class="item-right"><div class="item-amt" style="color:var(--bad);">−${fmt(sp.amount)}</div><button class="del-btn" data-del-vs="${sp.id}">Delete</button></div>
           </div>`).join("")
         : `<div class="empty">No spending from your savings vault yet.</div>`;
 
@@ -940,10 +1089,10 @@
       $("rcPool").textContent = fmt(totalPool);
       $("rcSpent").textContent = fmt(totalSpent);
       $("rcSave").textContent = fmt(projSave);
-      $("rcFoot").textContent = `${exps.length} ITEM${exps.length === 1 ? "" : "S"} · SARAH & NATH 💗`;
+      $("rcFoot").textContent = `${exps.length} ITEM${exps.length === 1 ? "" : "S"} · ${coupleName} 💗`;
 
       receiptText = [
-        `SARAH & NATH — RECEIPT`,
+        `${coupleName.toUpperCase()} — RECEIPT`,
         cyc.label,
         `------------------------`,
         `Rent:       ${fmt(rentSpent)}`,
@@ -993,6 +1142,87 @@
       r.readAsDataURL(file);
     };
 
+    // SETTINGS MODAL
+    $("settingsBtn").onclick = () => {
+      const s = ensureSettings();
+      const cyc = activeCycle();
+      $("sP1").value = s.partner1;
+      $("sP2").value = s.partner2;
+      $("sCurrency").value = s.currency;
+      $("sCycleInfo").value = cyc.label;
+      $("sPoolC1").value = cyc.poolC1;
+      $("sPoolC2").value = cyc.poolC2;
+      $("sRent").value = cyc.rentBudget;
+      $("sUtil").value = cyc.utilBudget;
+      $("sFoodC1").value = cyc.foodBudgetC1;
+      $("sFoodC2").value = cyc.foodBudgetC2;
+      $("sC1Day").value = s.c1StartDay;
+      $("sC2Day").value = s.c2StartDay;
+      $("sApplyDefaults").checked = true;
+      $("settingsModal").classList.add("open");
+    };
+
+    $("saveSettingsBtn").onclick = () => {
+      const s = ensureSettings();
+      const cyc = activeCycle();
+      const p1 = $("sP1").value.trim() || "Sarah";
+      const p2 = $("sP2").value.trim() || "Nath";
+      const cur = $("sCurrency").value.trim() || "₱";
+      const c1Day = Math.min(28, Math.max(1, parseInt($("sC1Day").value, 10) || 5));
+      const c2Day = Math.min(28, Math.max(c1Day + 1, parseInt($("sC2Day").value, 10) || 20));
+      const poolC1 = Math.max(0, parseFloat($("sPoolC1").value) || 0);
+      const poolC2 = Math.max(0, parseFloat($("sPoolC2").value) || 0);
+      const rent = Math.max(0, parseFloat($("sRent").value) || 0);
+      const util = Math.max(0, parseFloat($("sUtil").value) || 0);
+      const foodC1 = Math.max(0, parseFloat($("sFoodC1").value) || 0);
+      const foodC2 = Math.max(0, parseFloat($("sFoodC2").value) || 0);
+
+      s.partner1 = p1;
+      s.partner2 = p2;
+      s.currency = cur;
+      s.c1StartDay = c1Day;
+      s.c2StartDay = c2Day;
+
+      cyc.poolC1 = poolC1;
+      cyc.poolC2 = poolC2;
+      cyc.rentBudget = rent;
+      cyc.utilBudget = util;
+      cyc.foodBudgetC1 = foodC1;
+      cyc.foodBudgetC2 = foodC2;
+
+      if ($("sApplyDefaults").checked) {
+        s.defaultPoolC1 = poolC1;
+        s.defaultPoolC2 = poolC2;
+        s.defaultRent = rent;
+        s.defaultUtil = util;
+        s.defaultFoodC1 = foodC1;
+        s.defaultFoodC2 = foodC2;
+      }
+
+      $("settingsModal").classList.remove("open");
+      render();
+      pushCloud();
+      toast("Settings saved & synced ✨");
+    };
+
+    $("exportBtn").onclick = () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `bubbline-budget-backup-${today()}.json`;
+        a.click();
+        toast("Backup downloaded!");
+      } catch {
+        toast("Could not export backup");
+      }
+    };
+    $("forcePullBtn").onclick = () => {
+      state.updatedAt = "";
+      pullCloud(false);
+      toast("Refreshing from cloud…");
+    };
+
     document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
       document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
@@ -1006,7 +1236,6 @@
     $("refreshBtn").onclick = () => { pullCloud(false); toast("Syncing…"); };
     document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
 
-    // Auto-select Cut-Off when Date changes
     $("eDate").onchange = e => {
       if (e.target.value) $("eCut").value = cutOffFromDate(e.target.value);
     };
@@ -1060,8 +1289,9 @@
       $("vaultModal").classList.remove("open"); render(); pushCloud(); toast("Recorded 🐷");
     };
 
-    // ONE-TAP AUTO-GENERATE NEXT MONTHLY CYCLE & CUT-OFFS
+    // ONE-TAP AUTO-GENERATE NEXT MONTHLY CYCLE & CUT-OFFS USING CURRENT DEFAULT SETTINGS
     $("addCycleBtn").onclick = () => {
+      const s = ensureSettings();
       const last = state.cycles[state.cycles.length - 1];
       const { y, m } = parseCycleYM(last);
       const nextDate = new Date(y, m + 1, 1);
@@ -1073,7 +1303,7 @@
         render();
         return toast("Already added — switched to it!");
       }
-      const nextCycle = buildCycleObj(ny, nm);
+      const nextCycle = buildCycleObj(ny, nm, s);
       state.cycles.push(nextCycle);
       state.activeCycleId = nextCycle.id;
       currentView = "all";
@@ -1089,7 +1319,7 @@
     };
     $("lockSaveBtn").onclick = () => {
       const cyc = activeCycle();
-      const left = (cyc.poolC1 + cyc.poolC2) - cyc.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const left = (cyc.poolC1 + cyc.poolC2) - cyc.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
       if (left <= 0) return toast("No leftover savings");
       state.vaultDeposits.unshift({ id: "dep_" + Date.now(), cycleId: cyc.id, label: cyc.label, amount: left, date: today() });
       render(); pushCloud(); toast(`Locked ${fmt(left)} into Vault! 🐷`);
