@@ -84,7 +84,6 @@
 
     .app { max-width: 460px; margin: 0 auto; padding: 14px 14px 24px; }
 
-    /* Header */
     .header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 14px;
@@ -132,7 +131,6 @@
     }
     .icon-btn:active { transform: scale(0.94); }
 
-    /* Cycle Bar */
     .cycle-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .cycle-bar select {
       flex: 1; padding: 11px 14px; border-radius: 16px;
@@ -142,7 +140,6 @@
       box-shadow: var(--shadow-sm); outline: none;
     }
 
-    /* Buttons */
     .btn {
       border: none; border-radius: 14px; padding: 10px 15px;
       font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.88rem;
@@ -157,7 +154,6 @@
     .btn.small { padding: 7px 12px; font-size: 0.8rem; border-radius: 12px; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Segmented */
     .seg {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
       background: var(--card); padding: 5px; border-radius: 18px;
@@ -174,7 +170,6 @@
       box-shadow: 0 3px 10px rgba(236, 72, 153, 0.25);
     }
 
-    /* Cards */
     .card {
       background: var(--card); border: 1.5px solid var(--border);
       border-radius: 24px; padding: 16px; margin-bottom: 13px;
@@ -187,7 +182,6 @@
       margin-bottom: 12px;
     }
 
-    /* Hero Stats */
     .hero-card {
       background: var(--accent-grad); color: #fff; border: none;
       position: relative; overflow: hidden;
@@ -215,7 +209,6 @@
     .stat-val.good { color: var(--good); }
     .stat-val.bad { color: var(--bad); }
 
-    /* Facets */
     .facet {
       background: var(--card-soft); border: 1.5px solid var(--border);
       border-radius: 16px; padding: 11px 12px; margin-bottom: 9px;
@@ -228,7 +221,6 @@
     .bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
     .bar-fill.bad { background: linear-gradient(90deg, #e11d48, #fb7185); }
 
-    /* Bills */
     .bills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .bill-chip {
       border: 1.5px solid var(--border); background: var(--card-soft);
@@ -239,7 +231,6 @@
     .bill-name { font-size: 0.85rem; font-weight: 800; display: flex; justify-content: space-between; }
     .bill-due { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
 
-    /* Lists */
     .list-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 12px; background: var(--card-soft);
@@ -255,4 +246,693 @@
       background: var(--pill-bg); color: var(--pill-text);
       font-size: 0.66rem; font-weight: 800; margin-right: 4px;
     }
-    .item-right { text-align: right; flex-shrink:
+    .item-right { text-align: right; flex-shrink: 0; }
+    .item-amt { font-family: "Fredoka", sans-serif; font-size: 0.96rem; font-weight: 700; }
+    .del-btn { border: none; background: transparent; color: var(--bad); font-size: 0.7rem; font-weight: 800; cursor: pointer; padding: 2px 0 0; }
+
+    .letter-card {
+      background: var(--letter-bg);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 22px 18px 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .letter-head { text-align: center; margin-bottom: 14px; }
+    .letter-photo {
+      width: 68px; height: 68px; border-radius: 50%;
+      margin: 0 auto 10px;
+      border: 3px solid #fff;
+      background: var(--accent-grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; overflow: hidden;
+      box-shadow: 0 0 0 2.5px var(--accent), var(--shadow-sm);
+    }
+    [data-theme="dark"] .letter-photo { border-color: #27112e; }
+    .letter-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .letter-kicker {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .letter-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic; font-size: 1.45rem; font-weight: 700;
+      margin: 4px 0 2px; color: var(--text);
+    }
+    .letter-date { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .letter-body {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.94rem; line-height: 1.65;
+      color: var(--text); margin: 14px 0;
+    }
+    .letter-body p { margin: 0 0 11px; }
+    .letter-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin: 14px 0;
+    }
+    .l-stat {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 9px 10px; text-align: center;
+    }
+    .l-stat span { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .l-stat strong { font-family: "Fredoka", sans-serif; font-size: 1.08rem; color: var(--text); }
+    .l-stat.save strong { color: var(--good); }
+    .letter-sign {
+      text-align: right; margin-top: 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic; font-size: 0.98rem; color: var(--accent);
+    }
+
+    .dock-wrap {
+      position: fixed; bottom: 12px; left: 0; right: 0;
+      display: flex; justify-content: center; pointer-events: none; z-index: 40;
+      padding: 0 14px;
+    }
+    .nav {
+      pointer-events: auto;
+      width: 100%; max-width: 430px;
+      background: var(--dock-bg); backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border); border-radius: 26px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 6px; box-shadow: 0 12px 32px rgba(236, 72, 153, 0.2);
+    }
+    .nav button {
+      border: none; background: transparent; color: var(--muted);
+      font-family: "Fredoka", sans-serif; font-size: 0.76rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; padding: 7px 6px; border-radius: 19px;
+    }
+    .nav button.active {
+      background: var(--accent-grad); color: #fff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+    .nav span.ico { font-size: 1.1rem; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(20, 6, 28, 0.62);
+      backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center;
+      z-index: 60; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 460px; background: var(--card-solid);
+      border-radius: 26px; padding: 20px; border: 2px solid var(--border);
+      box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto;
+    }
+    .modal h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.74rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 13px; border-radius: 14px;
+      border: 1.5px solid var(--border); background: var(--card-soft);
+      color: var(--text); font-size: 0.92rem; font-family: inherit;
+      font-weight: 700; outline: none;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .modal-actions .btn { flex: 1; padding: 12px; }
+
+    .empty { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 14px 6px; font-weight: 700; }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--card-solid);
+      padding: 9px 18px; border-radius: 999px; font-family: "Fredoka", sans-serif;
+      font-size: 0.82rem; font-weight: 600; z-index: 100; display: none;
+      box-shadow: var(--shadow); max-width: 90vw; text-align: center;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <div class="avatar-wrap" id="logoBtn" title="Tap to upload couple photo">
+          <div class="avatar" id="avatarEl">👑🦇</div>
+          <div class="avatar-badge">📸</div>
+        </div>
+        <div class="brand-text">
+          <h1>Sarah &amp; Nath</h1>
+          <p id="syncStatusBtn" title="Tap to see sync details"><span class="sync-dot" id="syncDot"></span><span id="syncText">Connecting…</span></p>
+        </div>
+      </div>
+      <input type="file" id="logoInput" accept="image/*" class="hidden" />
+      <div class="header-actions">
+        <button class="icon-btn" id="refreshBtn" title="Sync now">🔄</button>
+        <button class="icon-btn" id="themeBtn" title="Switch PB / Marceline theme">🌙</button>
+      </div>
+    </div>
+
+    <div class="cycle-bar">
+      <select id="cycleSelect"></select>
+      <button class="btn small" id="addCycleBtn">+ Month</button>
+    </div>
+
+    <!-- BUDGET TAB -->
+    <div id="tab-home">
+      <div class="seg" id="viewSeg">
+        <button data-view="all" class="active">Whole Month</button>
+        <button data-view="c1">Cut-Off 1</button>
+        <button data-view="c2">Cut-Off 2</button>
+      </div>
+
+      <div class="card hero-card">
+        <div class="card-title">
+          <span id="poolLabel">✨ Monthly Pool (₱5k × 2 each)</span>
+          <button class="btn small hero-add" id="openExpBtn">+ Expense</button>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-stat"><div class="lbl">Budget Pool</div><div class="val" id="statPool">₱20,000</div></div>
+          <div class="hero-stat"><div class="lbl">Total Spent</div><div class="val" id="statSpent">₱0</div></div>
+          <div class="hero-stat"><div class="lbl">Remaining</div><div class="val" id="statRem">₱20,000</div></div>
+          <div class="hero-stat"><div class="lbl">Auto-Savings</div><div class="val" id="statSave">₱20,000</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🎀 Budget Facets</span></div>
+        <div id="facetsBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📅 Monthly Bills Checklist</span></div>
+        <div class="bills-grid" id="billsBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🧾 Expenses</span><span id="expCount" class="pill">0 items</span></div>
+        <div id="expList"></div>
+      </div>
+    </div>
+
+    <!-- VAULT TAB -->
+    <div id="tab-vault" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>🐷 Shared Savings Vault</span>
+          <button class="btn small" id="openVaultSpendBtn">− Spend</button>
+        </div>
+        <div class="hero-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+          <div class="stat-box"><div class="stat-label">Total Auto-Saved</div><div class="stat-val good" id="vaultIn">₱0</div></div>
+          <div class="stat-box"><div class="stat-label">Spent from Vault</div><div class="stat-val bad" id="vaultOut">₱0</div></div>
+        </div>
+        <div class="stat-box" style="margin-top:9px; text-align:center;">
+          <div class="stat-label">Current Vault Balance</div>
+          <div class="stat-val good" style="font-size:1.55rem;" id="vaultBal">₱0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔒 Locked Monthly Savings</span></div>
+        <div id="vaultDeposits"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🛍️ Savings Spending Log</span></div>
+        <div id="vaultSpends"></div>
+      </div>
+    </div>
+
+    <!-- SUMMARY TAB (TikTok Love Letter) -->
+    <div id="tab-summary" class="hidden">
+      <div class="letter-card">
+        <div class="letter-head">
+          <div class="letter-photo" id="letterAvatar">👑🦇</div>
+          <div class="letter-kicker">Monthly Love Letter · Bubbline</div>
+          <div class="letter-title">To us, building a home 💌</div>
+          <div class="letter-date" id="letterDate">Jan 5 – Feb 4, 2027</div>
+        </div>
+
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="letter-stats">
+          <div class="l-stat"><span>We Pooled</span><strong id="lPool">₱20,000</strong></div>
+          <div class="l-stat"><span>We Spent</span><strong id="lSpent">₱0</strong></div>
+          <div class="l-stat"><span>Kept the Lights On</span><strong id="lBills">₱0</strong></div>
+          <div class="l-stat save"><span>Saved Together</span><strong id="lSave">₱20,000</strong></div>
+        </div>
+
+        <div class="letter-sign">Always yours, Sarah &amp; Nath 💖🦇</div>
+      </div>
+
+      <div class="modal-actions" style="margin-top:4px;">
+        <button class="btn" id="copySumBtn">📋 Copy TikTok Caption</button>
+        <button class="btn secondary" id="lockSaveBtn">🐷 Save Leftover</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Dock -->
+  <div class="dock-wrap">
+    <nav class="nav">
+      <button data-tab="home" class="active"><span class="ico">💖</span>Budget</button>
+      <button data-tab="vault"><span class="ico">🐷</span>Vault</button>
+      <button data-tab="summary"><span class="ico">💌</span>Letter</button>
+    </nav>
+  </div>
+
+  <!-- Expense Modal -->
+  <div class="modal-bg" id="expModal">
+    <div class="modal">
+      <h2>Add Expense 💸</h2>
+      <div class="field"><label>Description</label><input id="eDesc" placeholder="e.g., Groceries, Meralco, GrabFood" /></div>
+      <div class="field"><label>Amount (₱)</label><input id="eAmt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+      <div class="field">
+        <label>Category</label>
+        <select id="eCat">
+          <option value="Food">Food</option>
+          <option value="Rent">Rent (Monthly ₱11k)</option>
+          <option value="Utilities">Utilities (Monthly ₱3k)</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Cut-Off</label>
+        <select id="eCut">
+          <option value="c1">Cut-Off 1 (5th – 19th)</option>
+          <option value="c2">Cut-Off 2 (20th – 4th)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Paid By</label>
+        <select id="eWho">
+          <option value="Sarah">Sarah</option>
+          <option value="Nath">Nath</option>
+          <option value="Shared">Shared Pool</option>
+        </select>
+      </div>
+      <div class="field"><label>Date</label><input id="eDate" type="date" /></div>
+      <div class="modal-actions">
+        <button class="btn secondary" data-close="expModal">Cancel</button>
+        <button class="btn" id="saveExpBtn">Save Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault Spend Modal -->
+  <div class="modal-bg" id="vaultModal">
+    <div class="modal">
+      <h2>Spend from Vault 🛍️</h2>
+      <div class="field"><label>What did we buy / pay for?</label><input id="vDesc" placeholder="e.g., Date night, Emergency" /></div>
+      <div class="field"><label>Amount (₱)</label><input id="vAmt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+      <div class="field"><label>Date</label><input id="vDate" type="date" /></div>
+      <div class="modal-actions">
+        <button class="btn secondary" data-close="vaultModal">Cancel</button>
+        <button class="btn" id="saveVaultBtn">Record Spend</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Cycle Modal -->
+  <div class="modal-bg" id="cycleModal">
+    <div class="modal">
+      <h2>Add Monthly Cycle 📅</h2>
+      <div class="field"><label>Cycle Name</label><input id="cLabel" placeholder="Feb 5 – Mar 4, 2027" /></div>
+      <div class="field"><label>Cut-Off 1 Label</label><input id="c1Label" placeholder="Feb 5 – Feb 19" /></div>
+      <div class="field"><label>Cut-Off 2 Label</label><input id="c2Label" placeholder="Feb 20 – Mar 4" /></div>
+      <div class="modal-actions">
+        <button class="btn secondary" data-close="cycleModal">Cancel</button>
+        <button class="btn" id="saveCycleBtn">Create Cycle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://blqjpdzhfofbosrddkzd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_B4VWkq5WjOspefhVa2uMvw_VJvVqilB";
+    const TABLE_URL = `${SUPABASE_URL}/rest/v1/budget_state`;
+    const LOCAL_KEY = "bubbline_budget_v3";
+    const THEME_KEY = "bubbline_theme";
+
+    const headers = (extra = {}) => ({
+      "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json",
+      ...extra
+    });
+
+    const DEFAULT_STATE = () => ({
+      updatedAt: "",
+      logo: "",
+      activeCycleId: "2027-01",
+      cycles: [{
+        id: "2027-01",
+        label: "Jan 5 – Feb 4, 2027",
+        c1Label: "Jan 5 – Jan 19",
+        c2Label: "Jan 20 – Feb 4",
+        poolC1: 10000, poolC2: 10000,
+        rentBudget: 11000, utilBudget: 3000,
+        foodBudgetC1: 3000, foodBudgetC2: 3000,
+        expenses: [],
+        paidBills: { electric: false, wifi: false, rent: false, water: false }
+      }],
+      vaultDeposits: [],
+      vaultSpends: []
+    });
+
+    let state = DEFAULT_STATE();
+    let currentView = "all";
+    let isSyncing = false;
+    let pendingBillKey = null;
+    let lastSyncErr = "No sync error yet.";
+    let captionText = "";
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => "₱" + Number(n || 0).toLocaleString("en-PH", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const today = () => new Date().toISOString().slice(0, 10);
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function setSyncStatus(mode, text, errDetail = "") {
+      $("syncDot").className = "sync-dot" + (mode ? " " + mode : "");
+      $("syncText").textContent = text;
+      if (errDetail) lastSyncErr = errDetail;
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.cycles) && parsed.cycles.length) state = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    async function pushCloud() {
+      state.updatedAt = new Date().toISOString();
+      saveLocal();
+      setSyncStatus("", "Syncing…");
+      try {
+        const res = await fetch(`${TABLE_URL}?id=eq.1`, {
+          method: "PATCH",
+          headers: headers({ "Prefer": "return=minimal" }),
+          body: JSON.stringify({ data: state, updated_at: state.updatedAt })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+        setSyncStatus("ok", "Synced live", "Connected to Supabase ✅");
+      } catch (err) {
+        setSyncStatus("err", "Offline mode", String(err.message || err));
+      }
+    }
+
+    async function pullCloud(silent = false) {
+      if (isSyncing) return;
+      isSyncing = true;
+      if (!silent) setSyncStatus("", "Checking sync…");
+      try {
+        const res = await fetch(`${TABLE_URL}?id=eq.1&select=data,updated_at`, { headers: headers() });
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+        const rows = await res.json();
+        if (rows && rows[0] && rows[0].data && Array.isArray(rows[0].data.cycles) && rows[0].data.cycles.length) {
+          const remote = rows[0].data;
+          if (!state.updatedAt || (remote.updatedAt && remote.updatedAt > state.updatedAt)) {
+            state = remote; saveLocal(); render();
+          }
+          setSyncStatus("ok", "Synced live", "Connected to Supabase ✅");
+        } else {
+          await pushCloud();
+        }
+      } catch (err) {
+        setSyncStatus("err", "Offline mode", String(err.message || err));
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    const activeCycle = () => state.cycles.find(c => c.id === state.activeCycleId) || state.cycles[0];
+
+    function render() {
+      const avHtml = state.logo ? `<img src="${state.logo}" alt="Logo" />` : "👑🦇";
+      $("avatarEl").innerHTML = avHtml;
+      $("letterAvatar").innerHTML = avHtml;
+
+      $("cycleSelect").innerHTML = state.cycles.map(c =>
+        `<option value="${c.id}" ${c.id === state.activeCycleId ? "selected" : ""}>${c.label}</option>`
+      ).join("");
+
+      const cyc = activeCycle();
+      const exps = cyc.expenses || [];
+      const viewExps = currentView === "all" ? exps : exps.filter(e => e.cut === currentView);
+      const pool = currentView === "all" ? cyc.poolC1 + cyc.poolC2 : (currentView === "c1" ? cyc.poolC1 : cyc.poolC2);
+      const spent = viewExps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const totalPool = cyc.poolC1 + cyc.poolC2;
+      const totalSpent = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const projSave = Math.max(0, totalPool - totalSpent);
+
+      $("poolLabel").textContent = currentView === "all"
+        ? "✨ Monthly Pool (₱5k × 2 each)"
+        : (currentView === "c1" ? `✨ ${cyc.c1Label} (₱5k each)` : `✨ ${cyc.c2Label} (₱5k each)`);
+      $("statPool").textContent = fmt(pool);
+      $("statSpent").textContent = fmt(spent);
+      $("statRem").textContent = fmt(pool - spent);
+      $("statSave").textContent = fmt(projSave);
+
+      const sumCat = (cat, cut = null) =>
+        exps.filter(e => e.cat === cat && (!cut || e.cut === cut)).reduce((s, e) => s + Number(e.amount || 0), 0);
+
+      const facets = currentView === "all" ? [
+        { name: "🏠 Rent (Monthly)", spent: sumCat("Rent"), budget: cyc.rentBudget },
+        { name: "⚡💧 Utilities (Monthly)", spent: sumCat("Utilities"), budget: cyc.utilBudget },
+        { name: "🍜 Food — Cut-Off 1", spent: sumCat("Food", "c1"), budget: cyc.foodBudgetC1 },
+        { name: "🍱 Food — Cut-Off 2", spent: sumCat("Food", "c2"), budget: cyc.foodBudgetC2 },
+        ...(sumCat("Other") > 0 ? [{ name: "✨ Other", spent: sumCat("Other"), budget: 0 }] : [])
+      ] : [
+        { name: `🍜 Food (${currentView === "c1" ? "C1" : "C2"})`, spent: sumCat("Food", currentView), budget: currentView === "c1" ? cyc.foodBudgetC1 : cyc.foodBudgetC2 },
+        { name: "🏠 Rent (Monthly)", spent: sumCat("Rent"), budget: cyc.rentBudget },
+        { name: "⚡💧 Utilities (Monthly)", spent: sumCat("Utilities"), budget: cyc.utilBudget },
+        ...(sumCat("Other", currentView) > 0 ? [{ name: "✨ Other", spent: sumCat("Other", currentView), budget: 0 }] : [])
+      ];
+
+      $("facetsBox").innerHTML = facets.map(f => {
+        const pct = f.budget > 0 ? Math.min(100, Math.round((f.spent / f.budget) * 100)) : 100;
+        const left = f.budget - f.spent;
+        const cls = f.budget > 0 && f.spent > f.budget ? "bad" : (pct >= 80 ? "warn" : "");
+        return `
+          <div class="facet">
+            <div class="facet-top"><span>${f.name}</span><span>${fmt(f.spent)}${f.budget > 0 ? " / " + fmt(f.budget) : ""}</span></div>
+            <div class="bar"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+            <div class="facet-sub">
+              <span>${f.budget > 0 ? (left >= 0 ? fmt(left) + " remaining" : fmt(Math.abs(left)) + " over") : "Unbudgeted"}</span>
+              <span>${f.budget > 0 ? pct + "%" : ""}</span>
+            </div>
+          </div>`;
+      }).join("");
+
+      const bills = [
+        { key: "electric", name: "⚡ Electric", due: "Due 1st", cat: "Utilities", cut: "c2", amt: "" },
+        { key: "wifi", name: "📶 WiFi", due: "Due 5th", cat: "Utilities", cut: "c1", amt: "" },
+        { key: "rent", name: "🏠 Rent", due: "Due 20th", cat: "Rent", cut: "c2", amt: cyc.rentBudget },
+        { key: "water", name: "💧 Water", due: "Due 30th", cat: "Utilities", cut: "c2", amt: "" }
+      ];
+      $("billsBox").innerHTML = bills.map(b => {
+        const paid = cyc.paidBills && cyc.paidBills[b.key];
+        return `
+          <div class="bill-chip ${paid ? "paid" : ""}" data-bill="${b.key}" data-cat="${b.cat}" data-cut="${b.cut}" data-amt="${b.amt}" data-label="${b.name}">
+            <div class="bill-name"><span>${b.name}</span><span>${paid ? "✅" : "○"}</span></div>
+            <div class="bill-due">${b.due}${paid ? " · Paid" : " · Tap to log"}</div>
+          </div>`;
+      }).join("");
+
+      $("expCount").textContent = `${viewExps.length} item${viewExps.length === 1 ? "" : "s"}`;
+      $("expList").innerHTML = viewExps.length
+        ? [...viewExps].sort((a, b) => (b.date || "").localeCompare(a.date || "")).map(e => `
+          <div class="list-item">
+            <div class="item-main">
+              <div class="item-title">${e.desc}</div>
+              <div class="item-meta"><span class="pill">${e.cat}</span><span class="pill">${e.cut === "c1" ? "C1" : "C2"}</span>${e.who} · ${e.date || ""}</div>
+            </div>
+            <div class="item-right">
+              <div class="item-amt">${fmt(e.amount)}</div>
+              <button class="del-btn" data-del-exp="${e.id}">Delete</button>
+            </div>
+          </div>`).join("")
+        : `<div class="empty">No expenses yet — tap <strong>+ Expense</strong> above! 💖</div>`;
+
+      const totalIn = (state.vaultDeposits || []).reduce((s, d) => s + Number(d.amount || 0), 0);
+      const totalOut = (state.vaultSpends || []).reduce((s, d) => s + Number(d.amount || 0), 0);
+      $("vaultIn").textContent = fmt(totalIn);
+      $("vaultOut").textContent = fmt(totalOut);
+      $("vaultBal").textContent = fmt(totalIn - totalOut);
+
+      $("vaultDeposits").innerHTML = (state.vaultDeposits || []).length
+        ? state.vaultDeposits.map(d => `
+          <div class="list-item">
+            <div class="item-main"><div class="item-title">${d.label}</div><div class="item-meta">${d.date}</div></div>
+            <div class="item-right"><div class="item-amt" style="color:var(--good);">+${fmt(d.amount)}</div><button class="del-btn" data-del-dep="${d.id}">Remove</button></div>
+          </div>`).join("")
+        : `<div class="empty">No locked savings yet. Tap <strong>Save Leftover</strong> in Letter!</div>`;
+
+      $("vaultSpends").innerHTML = (state.vaultSpends || []).length
+        ? state.vaultSpends.map(s => `
+          <div class="list-item">
+            <div class="item-main"><div class="item-title">${s.desc}</div><div class="item-meta">${s.date}</div></div>
+            <div class="item-right"><div class="item-amt" style="color:var(--bad);">−${fmt(s.amount)}</div><button class="del-btn" data-del-vs="${s.id}">Delete</button></div>
+          </div>`).join("")
+        : `<div class="empty">No spending from your savings vault yet.</div>`;
+
+      const rentSpent = sumCat("Rent");
+      const utilSpent = sumCat("Utilities");
+      const foodSpent = sumCat("Food");
+      const locked = (state.vaultDeposits || []).find(d => d.cycleId === cyc.id);
+
+      $("letterDate").textContent = cyc.label;
+      $("lPool").textContent = fmt(totalPool);
+      $("lSpent").textContent = fmt(totalSpent);
+      $("lBills").textContent = fmt(rentSpent + utilSpent);
+      $("lSave").textContent = fmt(projSave);
+
+      $("letterBody").innerHTML = `
+        <p>Another month of choosing each other in the quietest, most real ways — splitting the bills, planning our meals, and building a little home that’s ours.</p>
+        <p>Together we pooled <strong>${fmt(totalPool)}</strong>, spent <strong>${fmt(foodSpent)}</strong> on shared meals, kept a roof over our heads and the lights on with <strong>${fmt(rentSpent + utilSpent)}</strong>, and still set aside <strong>${fmt(projSave)}</strong> for the life we’re dreaming of.</p>
+        <p>It was never really about the pesos. It’s about having a partner who shows up with me on the 5th, the 20th, and every ordinary day in between.</p>
+      `;
+
+      captionText = [
+        `To us, building a home 💌 (${cyc.label})`,
+        ``,
+        `Another month of choosing each other in the quietest, most real ways — splitting the bills, planning our meals, and turning a small space into ours.`,
+        ``,
+        `✨ Pooled: ${fmt(totalPool)}`,
+        `🏠 Rent & utilities: ${fmt(rentSpent + utilSpent)}`,
+        `🍜 Shared meals: ${fmt(foodSpent)}`,
+        `🐷 Saved together: ${fmt(projSave)}`,
+        ``,
+        `Always yours, Sarah & Nath 💖🦇`,
+        `#wlw #sapphic #couplebudget #livingtogether #bubbline #adulting`
+      ].join("\n");
+
+      $("lockSaveBtn").textContent = locked ? "✓ Already Saved" : "🐷 Save Leftover";
+      $("lockSaveBtn").disabled = !!locked || projSave <= 0;
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    $("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    $("themeBtn").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+      $("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    };
+
+    $("syncStatusBtn").onclick = () => toast(lastSyncErr);
+
+    $("logoBtn").onclick = () => $("logoInput").click();
+    $("logoInput").onchange = e => {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas"); c.width = 180; c.height = 180;
+          const m = Math.min(img.width, img.height);
+          c.getContext("2d").drawImage(img, (img.width - m)/2, (img.height - m)/2, m, m, 0, 0, 180, 180);
+          state.logo = c.toDataURL("image/jpeg", 0.78);
+          render(); pushCloud(); toast("Couple photo updated 💖");
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    };
+
+    document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      ["home", "vault", "summary"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+    });
+    document.querySelectorAll("#viewSeg button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#viewSeg button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); currentView = b.dataset.view; render();
+    });
+    $("cycleSelect").onchange = e => { state.activeCycleId = e.target.value; render(); pushCloud(); };
+    $("refreshBtn").onclick = () => { pullCloud(false); toast("Syncing…"); };
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
+
+    $("openExpBtn").onclick = () => {
+      pendingBillKey = null; $("eDesc").value = ""; $("eAmt").value = ""; $("eDate").value = today();
+      if (currentView !== "all") $("eCut").value = currentView;
+      $("expModal").classList.add("open");
+    };
+    $("saveExpBtn").onclick = () => {
+      const desc = $("eDesc").value.trim(), amount = parseFloat($("eAmt").value);
+      if (!desc || isNaN(amount) || amount <= 0) return toast("Enter valid description & amount");
+      const cyc = activeCycle();
+      cyc.expenses.push({ id: "e_" + Date.now(), desc, amount, cat: $("eCat").value, cut: $("eCut").value, who: $("eWho").value, date: $("eDate").value || today() });
+      if (pendingBillKey) { cyc.paidBills = cyc.paidBills || {}; cyc.paidBills[pendingBillKey] = true; pendingBillKey = null; }
+      $("expModal").classList.remove("open"); render(); pushCloud(); toast("Saved & synced ✨");
+    };
+
+    document.body.addEventListener("click", e => {
+      const bill = e.target.closest(".bill-chip");
+      if (bill) {
+        const key = bill.dataset.bill, cyc = activeCycle();
+        cyc.paidBills = cyc.paidBills || {};
+        if (cyc.paidBills[key]) { cyc.paidBills[key] = false; render(); pushCloud(); toast("Unmarked bill"); }
+        else {
+          pendingBillKey = key;
+          $("eDesc").value = bill.dataset.label.replace(/^[^\w]+/, "").trim();
+          $("eCat").value = bill.dataset.cat; $("eCut").value = bill.dataset.cut;
+          $("eAmt").value = bill.dataset.amt || ""; $("eDate").value = today();
+          $("expModal").classList.add("open");
+        }
+        return;
+      }
+      if (e.target.dataset.delExp) { activeCycle().expenses = activeCycle().expenses.filter(x => x.id !== e.target.dataset.delExp); render(); pushCloud(); toast("Deleted"); }
+      if (e.target.dataset.delDep) { state.vaultDeposits = state.vaultDeposits.filter(x => x.id !== e.target.dataset.delDep); render(); pushCloud(); toast("Removed"); }
+      if (e.target.dataset.delVs) { state.vaultSpends = state.vaultSpends.filter(x => x.id !== e.target.dataset.delVs); render(); pushCloud(); toast("Deleted"); }
+    });
+
+    $("openVaultSpendBtn").onclick = () => { $("vDesc").value = ""; $("vAmt").value = ""; $("vDate").value = today(); $("vaultModal").classList.add("open"); };
+    $("saveVaultBtn").onclick = () => {
+      const desc = $("vDesc").value.trim(), amount = parseFloat($("vAmt").value);
+      if (!desc || isNaN(amount) || amount <= 0) return toast("Enter valid description & amount");
+      state.vaultSpends.unshift({ id: "vs_" + Date.now(), desc, amount, date: $("vDate").value || today() });
+      $("vaultModal").classList.remove("open"); render(); pushCloud(); toast("Recorded 🐷");
+    };
+
+    $("addCycleBtn").onclick = () => { $("cLabel").value = ""; $("c1Label").value = ""; $("c2Label").value = ""; $("cycleModal").classList.add("open"); };
+    $("saveCycleBtn").onclick = () => {
+      const label = $("cLabel").value.trim(); if (!label) return toast("Enter a cycle name");
+      const id = "cyc_" + Date.now();
+      state.cycles.push({
+        id, label,
+        c1Label: $("c1Label").value.trim() || "Cut-Off 1 (5th–19th)",
+        c2Label: $("c2Label").value.trim() || "Cut-Off 2 (20th–4th)",
+        poolC1: 10000, poolC2: 10000, rentBudget: 11000, utilBudget: 3000, foodBudgetC1: 3000, foodBudgetC2: 3000,
+        expenses: [], paidBills: { electric: false, wifi: false, rent: false, water: false }
+      });
+      state.activeCycleId = id; $("cycleModal").classList.remove("open"); render(); pushCloud(); toast("Month added!");
+    };
+
+    $("copySumBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText(captionText); toast("TikTok caption copied! 💌"); }
+      catch { toast("Screenshot the card or copy manually!"); }
+    };
+    $("lockSaveBtn").onclick = () => {
+      const cyc = activeCycle();
+      const left = (cyc.poolC1 + cyc.poolC2) - cyc.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      if (left <= 0) return toast("No leftover savings");
+      state.vaultDeposits.unshift({ id: "dep_" + Date.now(), cycleId: cyc.id, label: cyc.label, amount: left, date: today() });
+      render(); pushCloud(); toast(`Locked ${fmt(left)} into Vault! 🐷`);
+    };
+
+    loadLocal(); render(); pullCloud(false);
+    setInterval(() => pullCloud(true), 6000);
+  </script>
+</body>
+</html>
