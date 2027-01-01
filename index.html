@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#ff69b4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fff2f8;
@@ -33,7 +33,9 @@
       --shadow: 0 10px 30px rgba(236, 72, 153, 0.14);
       --shadow-sm: 0 4px 12px rgba(236, 72, 153, 0.10);
       --dock-bg: rgba(255, 255, 255, 0.92);
-      --letter-bg: linear-gradient(160deg, #fff5fa 0%, #f7ebff 55%, #fff0f5 100%);
+      --receipt-bg: #fffdf9;
+      --receipt-ink: #3b1c47;
+      --receipt-dash: #e8b8d0;
     }
 
     [data-theme="dark"] {
@@ -60,7 +62,9 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
       --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
       --dock-bg: rgba(28, 14, 36, 0.92);
-      --letter-bg: linear-gradient(160deg, #27112e 0%, #1d0e29 55%, #2b1328 100%);
+      --receipt-bg: #1f1126;
+      --receipt-ink: #fde8f3;
+      --receipt-dash: #5c2d66;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -80,7 +84,6 @@
     }
 
     h1, h2, h3, .font-cute { font-family: "Fredoka", system-ui, sans-serif; }
-    .font-serif { font-family: "Playfair Display", Georgia, serif; }
 
     .app { max-width: 460px; margin: 0 auto; padding: 14px 14px 24px; }
 
@@ -250,60 +253,78 @@
     .item-amt { font-family: "Fredoka", sans-serif; font-size: 0.96rem; font-weight: 700; }
     .del-btn { border: none; background: transparent; color: var(--bad); font-size: 0.7rem; font-weight: 800; cursor: pointer; padding: 2px 0 0; }
 
-    .letter-card {
-      background: var(--letter-bg);
-      border: 2px solid var(--border);
-      border-radius: 26px;
-      padding: 22px 18px 20px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
+    /* CUTE RECEIPT CARD */
+    .receipt-wrap {
+      filter: drop-shadow(0 12px 24px rgba(236, 72, 153, 0.16));
+      margin-bottom: 14px;
     }
-    .letter-head { text-align: center; margin-bottom: 14px; }
-    .letter-photo {
-      width: 68px; height: 68px; border-radius: 50%;
-      margin: 0 auto 10px;
-      border: 3px solid #fff;
+    .receipt {
+      background: var(--receipt-bg);
+      color: var(--receipt-ink);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      padding: 20px 18px 22px;
+      border-radius: 18px 18px 0 0;
+      border: 1.5px solid var(--border);
+      border-bottom: none;
+      position: relative;
+    }
+    .receipt-zigzag {
+      height: 12px;
+      background:
+        linear-gradient(-45deg, transparent 8px, var(--receipt-bg) 0) 0 0 / 16px 12px repeat-x,
+        linear-gradient(45deg, transparent 8px, var(--receipt-bg) 0) 0 0 / 16px 12px repeat-x;
+      transform: rotate(180deg);
+    }
+    .rc-head { text-align: center; margin-bottom: 12px; }
+    .rc-photo {
+      width: 58px; height: 58px; border-radius: 50%;
+      margin: 0 auto 8px;
+      border: 2.5px solid var(--accent);
       background: var(--accent-grad);
       display: flex; align-items: center; justify-content: center;
-      font-size: 26px; overflow: hidden;
-      box-shadow: 0 0 0 2.5px var(--accent), var(--shadow-sm);
+      font-size: 22px; overflow: hidden;
     }
-    [data-theme="dark"] .letter-photo { border-color: #27112e; }
-    .letter-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .letter-kicker {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--accent);
+    .rc-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .rc-shop {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--accent);
     }
-    .letter-title {
-      font-family: "Playfair Display", Georgia, serif;
-      font-style: italic; font-size: 1.45rem; font-weight: 700;
-      margin: 4px 0 2px; color: var(--text);
+    .rc-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .rc-dash {
+      border: none;
+      border-top: 1.5px dashed var(--receipt-dash);
+      margin: 11px 0;
     }
-    .letter-date { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
-    .letter-body {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 0.94rem; line-height: 1.65;
-      color: var(--text); margin: 14px 0;
+    .rc-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 0.77rem; line-height: 1.65; gap: 10px;
     }
-    .letter-body p { margin: 0 0 11px; }
-    .letter-stats {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      margin: 14px 0;
+    .rc-row .rc-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rc-row .rc-tag { font-size: 0.65rem; color: var(--muted); margin-left: 4px; }
+    .rc-row.bold { font-weight: 700; font-size: 0.84rem; }
+    .rc-row.big { font-weight: 700; font-size: 0.96rem; color: var(--accent); }
+    .rc-row.save { font-weight: 700; font-size: 0.94rem; color: var(--good); }
+    .rc-sec-title {
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      margin: 6px 0 4px;
     }
-    .l-stat {
-      background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 9px 10px; text-align: center;
+    .rc-barcode {
+      margin: 14px auto 4px;
+      height: 32px; width: 76%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--receipt-ink) 0px, var(--receipt-ink) 2px,
+        transparent 2px, transparent 5px,
+        var(--receipt-ink) 5px, var(--receipt-ink) 6px,
+        transparent 6px, transparent 9px,
+        var(--receipt-ink) 9px, var(--receipt-ink) 12px,
+        transparent 12px, transparent 15px
+      );
+      opacity: 0.65;
     }
-    .l-stat span { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
-    .l-stat strong { font-family: "Fredoka", sans-serif; font-size: 1.08rem; color: var(--text); }
-    .l-stat.save strong { color: var(--good); }
-    .letter-sign {
-      text-align: right; margin-top: 10px;
-      font-family: "Playfair Display", Georgia, serif;
-      font-style: italic; font-size: 0.98rem; color: var(--accent);
-    }
+    .rc-foot { text-align: center; font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
 
     .dock-wrap {
       position: fixed; bottom: 12px; left: 0; right: 0;
@@ -458,30 +479,38 @@
       </div>
     </div>
 
-    <!-- SUMMARY TAB (TikTok Love Letter) -->
+    <!-- RECEIPT TAB -->
     <div id="tab-summary" class="hidden">
-      <div class="letter-card">
-        <div class="letter-head">
-          <div class="letter-photo" id="letterAvatar">👑🦇</div>
-          <div class="letter-kicker">Monthly Love Letter · Bubbline</div>
-          <div class="letter-title">To us, building a home 💌</div>
-          <div class="letter-date" id="letterDate">Jan 5 – Feb 4, 2027</div>
+      <div class="receipt-wrap">
+        <div class="receipt">
+          <div class="rc-head">
+            <div class="rc-photo" id="rcAvatar">👑🦇</div>
+            <div class="rc-shop">SARAH &amp; NATH</div>
+            <div class="rc-sub" id="rcDate">Jan 5 – Feb 4, 2027</div>
+            <div class="rc-sub">BUBBLINE SHARED BUDGET</div>
+          </div>
+
+          <hr class="rc-dash" />
+          <div class="rc-sec-title">Category Breakdown</div>
+          <div id="rcCats"></div>
+
+          <hr class="rc-dash" />
+          <div class="rc-sec-title">Itemized Expenses</div>
+          <div id="rcItems"></div>
+
+          <hr class="rc-dash" />
+          <div class="rc-row bold"><span>TOTAL POOL</span><span id="rcPool">₱20,000</span></div>
+          <div class="rc-row big"><span>TOTAL SPENT</span><span id="rcSpent">₱0</span></div>
+          <div class="rc-row save"><span>TO SAVINGS</span><span id="rcSave">₱20,000</span></div>
+
+          <div class="rc-barcode"></div>
+          <div class="rc-foot" id="rcFoot">0 ITEMS · THANK YOU 💗</div>
         </div>
-
-        <div class="letter-body" id="letterBody"></div>
-
-        <div class="letter-stats">
-          <div class="l-stat"><span>We Pooled</span><strong id="lPool">₱20,000</strong></div>
-          <div class="l-stat"><span>We Spent</span><strong id="lSpent">₱0</strong></div>
-          <div class="l-stat"><span>Kept the Lights On</span><strong id="lBills">₱0</strong></div>
-          <div class="l-stat save"><span>Saved Together</span><strong id="lSave">₱20,000</strong></div>
-        </div>
-
-        <div class="letter-sign">Always yours, Sarah &amp; Nath 💖🦇</div>
+        <div class="receipt-zigzag"></div>
       </div>
 
       <div class="modal-actions" style="margin-top:4px;">
-        <button class="btn" id="copySumBtn">📋 Copy TikTok Caption</button>
+        <button class="btn" id="copySumBtn">📋 Copy Receipt</button>
         <button class="btn secondary" id="lockSaveBtn">🐷 Save Leftover</button>
       </div>
     </div>
@@ -492,7 +521,7 @@
     <nav class="nav">
       <button data-tab="home" class="active"><span class="ico">💖</span>Budget</button>
       <button data-tab="vault"><span class="ico">🐷</span>Vault</button>
-      <button data-tab="summary"><span class="ico">💌</span>Letter</button>
+      <button data-tab="summary"><span class="ico">🧾</span>Receipt</button>
     </nav>
   </div>
 
@@ -600,7 +629,7 @@
     let isSyncing = false;
     let pendingBillKey = null;
     let lastSyncErr = "No sync error yet.";
-    let captionText = "";
+    let receiptText = "";
 
     const $ = id => document.getElementById(id);
     const fmt = n => "₱" + Number(n || 0).toLocaleString("en-PH", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -679,7 +708,7 @@
     function render() {
       const avHtml = state.logo ? `<img src="${state.logo}" alt="Logo" />` : "👑🦇";
       $("avatarEl").innerHTML = avHtml;
-      $("letterAvatar").innerHTML = avHtml;
+      $("rcAvatar").innerHTML = avHtml;
 
       $("cycleSelect").innerHTML = state.cycles.map(c =>
         `<option value="${c.id}" ${c.id === state.activeCycleId ? "selected" : ""}>${c.label}</option>`
@@ -775,7 +804,7 @@
             <div class="item-main"><div class="item-title">${d.label}</div><div class="item-meta">${d.date}</div></div>
             <div class="item-right"><div class="item-amt" style="color:var(--good);">+${fmt(d.amount)}</div><button class="del-btn" data-del-dep="${d.id}">Remove</button></div>
           </div>`).join("")
-        : `<div class="empty">No locked savings yet. Tap <strong>Save Leftover</strong> in Letter!</div>`;
+        : `<div class="empty">No locked savings yet. Tap <strong>Save Leftover</strong> in Receipt!</div>`;
 
       $("vaultSpends").innerHTML = (state.vaultSpends || []).length
         ? state.vaultSpends.map(s => `
@@ -785,36 +814,53 @@
           </div>`).join("")
         : `<div class="empty">No spending from your savings vault yet.</div>`;
 
+      // CUTE RECEIPT
       const rentSpent = sumCat("Rent");
       const utilSpent = sumCat("Utilities");
-      const foodSpent = sumCat("Food");
+      const foodC1 = sumCat("Food", "c1");
+      const foodC2 = sumCat("Food", "c2");
+      const otherSpent = sumCat("Other");
       const locked = (state.vaultDeposits || []).find(d => d.cycleId === cyc.id);
 
-      $("letterDate").textContent = cyc.label;
-      $("lPool").textContent = fmt(totalPool);
-      $("lSpent").textContent = fmt(totalSpent);
-      $("lBills").textContent = fmt(rentSpent + utilSpent);
-      $("lSave").textContent = fmt(projSave);
+      $("rcDate").textContent = cyc.label;
+      $("rcCats").innerHTML = [
+        { k: "Rent", v: rentSpent },
+        { k: "Utilities", v: utilSpent },
+        { k: "Food (C1)", v: foodC1 },
+        { k: "Food (C2)", v: foodC2 },
+        ...(otherSpent > 0 ? [{ k: "Other", v: otherSpent }] : [])
+      ].map(r => `<div class="rc-row"><span class="rc-name">${r.k}</span><span>${fmt(r.v)}</span></div>`).join("");
 
-      $("letterBody").innerHTML = `
-        <p>Another month of choosing each other in the quietest, most real ways — splitting the bills, planning our meals, and building a little home that’s ours.</p>
-        <p>Together we pooled <strong>${fmt(totalPool)}</strong>, spent <strong>${fmt(foodSpent)}</strong> on shared meals, kept a roof over our heads and the lights on with <strong>${fmt(rentSpent + utilSpent)}</strong>, and still set aside <strong>${fmt(projSave)}</strong> for the life we’re dreaming of.</p>
-        <p>It was never really about the pesos. It’s about having a partner who shows up with me on the 5th, the 20th, and every ordinary day in between.</p>
-      `;
+      const sortedExps = [...exps].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      $("rcItems").innerHTML = sortedExps.length
+        ? sortedExps.map(e => `
+          <div class="rc-row">
+            <span class="rc-name">${e.desc}<span class="rc-tag">(${e.cut === "c1" ? "C1" : "C2"})</span></span>
+            <span>${fmt(e.amount)}</span>
+          </div>`).join("")
+        : `<div class="rc-row" style="color:var(--muted); justify-content:center;">No expenses logged yet</div>`;
 
-      captionText = [
-        `To us, building a home 💌 (${cyc.label})`,
-        ``,
-        `Another month of choosing each other in the quietest, most real ways — splitting the bills, planning our meals, and turning a small space into ours.`,
-        ``,
-        `✨ Pooled: ${fmt(totalPool)}`,
-        `🏠 Rent & utilities: ${fmt(rentSpent + utilSpent)}`,
-        `🍜 Shared meals: ${fmt(foodSpent)}`,
-        `🐷 Saved together: ${fmt(projSave)}`,
-        ``,
-        `Always yours, Sarah & Nath 💖🦇`,
-        `#wlw #sapphic #couplebudget #livingtogether #bubbline #adulting`
-      ].join("\n");
+      $("rcPool").textContent = fmt(totalPool);
+      $("rcSpent").textContent = fmt(totalSpent);
+      $("rcSave").textContent = fmt(projSave);
+      $("rcFoot").textContent = `${exps.length} ITEM${exps.length === 1 ? "" : "S"} · SARAH & NATH 💗`;
+
+      receiptText = [
+        `SARAH & NATH — RECEIPT`,
+        cyc.label,
+        `------------------------`,
+        `Rent:       ${fmt(rentSpent)}`,
+        `Utilities:  ${fmt(utilSpent)}`,
+        `Food (C1):  ${fmt(foodC1)}`,
+        `Food (C2):  ${fmt(foodC2)}`,
+        otherSpent > 0 ? `Other:      ${fmt(otherSpent)}` : null,
+        `------------------------`,
+        ...sortedExps.map(e => `${e.desc} (${e.cut === "c1" ? "C1" : "C2"}): ${fmt(e.amount)}`),
+        sortedExps.length ? `------------------------` : null,
+        `TOTAL POOL:  ${fmt(totalPool)}`,
+        `TOTAL SPENT: ${fmt(totalSpent)}`,
+        `TO SAVINGS:  ${fmt(projSave)}`
+      ].filter(Boolean).join("\n");
 
       $("lockSaveBtn").textContent = locked ? "✓ Already Saved" : "🐷 Save Leftover";
       $("lockSaveBtn").disabled = !!locked || projSave <= 0;
@@ -920,8 +966,8 @@
     };
 
     $("copySumBtn").onclick = async () => {
-      try { await navigator.clipboard.writeText(captionText); toast("TikTok caption copied! 💌"); }
-      catch { toast("Screenshot the card or copy manually!"); }
+      try { await navigator.clipboard.writeText(receiptText); toast("Receipt copied! 🧾"); }
+      catch { toast("Screenshot the receipt card!"); }
     };
     $("lockSaveBtn").onclick = () => {
       const cyc = activeCycle();
