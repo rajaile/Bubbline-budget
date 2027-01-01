@@ -374,6 +374,57 @@
       color: var(--text); font-size: 0.92rem; font-family: inherit;
       font-weight: 700; outline: none;
     }
+
+    /* EXCEL-STYLE TABLE GRID FOR ADD EXPENSE */
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--border);
+      gap: 1.5px;
+      margin-bottom: 14px;
+    }
+    .sheet-cell {
+      background: var(--card-solid);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .sheet-cell label {
+      font-size: 0.63rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--card-soft);
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-cell input,
+    .sheet-cell select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 10px;
+      outline: none;
+      min-height: 44px;
+    }
+    .sheet-cell input:focus,
+    .sheet-cell select:focus {
+      background: var(--card-soft);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    .sheet-cell input.amt-input {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.92rem;
+    }
+
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
     .modal-actions .btn { flex: 1; padding: 12px; }
 
@@ -526,37 +577,48 @@
     </nav>
   </div>
 
-  <!-- Expense Modal -->
+  <!-- Expense Modal (Excel Table Style) -->
   <div class="modal-bg" id="expModal">
     <div class="modal">
       <h2>Add Expense 💸</h2>
-      <div class="field"><label>Description</label><input id="eDesc" placeholder="e.g., Groceries, Meralco, GrabFood" /></div>
-      <div class="field"><label>Amount (₱)</label><input id="eAmt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
-      <div class="field">
-        <label>Category</label>
-        <select id="eCat">
-          <option value="Food">Food</option>
-          <option value="Rent">Rent (Monthly ₱11k)</option>
-          <option value="Utilities">Utilities (Monthly ₱3k)</option>
-          <option value="Other">Other</option>
-        </select>
+      <div class="sheet-grid">
+        <div class="sheet-cell">
+          <label for="eDate">Date</label>
+          <input id="eDate" type="date" />
+        </div>
+        <div class="sheet-cell">
+          <label for="eCat">Category</label>
+          <select id="eCat">
+            <option value="Food">Food</option>
+            <option value="Rent">Rent (₱11k)</option>
+            <option value="Utilities">Utilities (₱3k)</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="sheet-cell">
+          <label for="eDesc">Description</label>
+          <input id="eDesc" placeholder="Groceries, Grab…" />
+        </div>
+        <div class="sheet-cell">
+          <label for="eAmt">Amount (₱)</label>
+          <input id="eAmt" class="amt-input" type="number" step="0.01" inputmode="decimal" placeholder="0.00" />
+        </div>
+        <div class="sheet-cell">
+          <label for="eCut">Cut-Off</label>
+          <select id="eCut">
+            <option value="c1">C1 (5th–19th)</option>
+            <option value="c2">C2 (20th–4th)</option>
+          </select>
+        </div>
+        <div class="sheet-cell">
+          <label for="eWho">Paid By</label>
+          <select id="eWho">
+            <option value="Sarah">Sarah</option>
+            <option value="Nath">Nath</option>
+            <option value="Shared">Shared Pool</option>
+          </select>
+        </div>
       </div>
-      <div class="field">
-        <label>Cut-Off</label>
-        <select id="eCut">
-          <option value="c1">Cut-Off 1 (5th – 19th)</option>
-          <option value="c2">Cut-Off 2 (20th – 4th)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Paid By</label>
-        <select id="eWho">
-          <option value="Sarah">Sarah</option>
-          <option value="Nath">Nath</option>
-          <option value="Shared">Shared Pool</option>
-        </select>
-      </div>
-      <div class="field"><label>Date</label><input id="eDate" type="date" /></div>
       <div class="modal-actions">
         <button class="btn secondary" data-close="expModal">Cancel</button>
         <button class="btn" id="saveExpBtn">Save Expense</button>
