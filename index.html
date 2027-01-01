@@ -640,20 +640,6 @@
     </div>
   </div>
 
-  <!-- Add Cycle Modal -->
-  <div class="modal-bg" id="cycleModal">
-    <div class="modal">
-      <h2>Add Monthly Cycle 📅</h2>
-      <div class="field"><label>Cycle Name</label><input id="cLabel" placeholder="Feb 5 – Mar 4, 2027" /></div>
-      <div class="field"><label>Cut-Off 1 Label</label><input id="c1Label" placeholder="Feb 5 – Feb 19" /></div>
-      <div class="field"><label>Cut-Off 2 Label</label><input id="c2Label" placeholder="Feb 20 – Mar 4" /></div>
-      <div class="modal-actions">
-        <button class="btn secondary" data-close="cycleModal">Cancel</button>
-        <button class="btn" id="saveCycleBtn">Create Cycle</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const SUPABASE_URL = "https://blqjpdzhfofbosrddkzd.supabase.co";
     const SUPABASE_KEY = "sb_publishable_B4VWkq5WjOspefhVa2uMvw_VJvVqilB";
@@ -668,21 +654,69 @@
       ...extra
     });
 
-    const DEFAULT_STATE = () => ({
-      updatedAt: "",
-      logo: "",
-      activeCycleId: "2027-01",
-      cycles: [{
-        id: "2027-01",
-        label: "Jan 5 – Feb 4, 2027",
-        c1Label: "Jan 5 – Jan 19",
-        c2Label: "Jan 20 – Feb 4",
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function buildCycleObj(year, monthIndex) {
+      const nextDate = new Date(year, monthIndex + 1, 1);
+      const ny = nextDate.getFullYear();
+      const nm = nextDate.getMonth();
+      const mName = MONTHS[monthIndex];
+      const nmName = MONTHS[nm];
+      const id = `${year}-${pad2(monthIndex + 1)}`;
+      return {
+        id,
+        year,
+        monthIndex,
+        startDate: `${year}-${pad2(monthIndex + 1)}-05`,
+        c2StartDate: `${year}-${pad2(monthIndex + 1)}-20`,
+        endDate: `${ny}-${pad2(nm + 1)}-04`,
+        label: `${mName} 5 – ${nmName} 4, ${ny}`,
+        c1Label: `${mName} 5 – ${mName} 19`,
+        c2Label: `${mName} 20 – ${nmName} 4`,
         poolC1: 10000, poolC2: 10000,
         rentBudget: 11000, utilBudget: 3000,
         foodBudgetC1: 3000, foodBudgetC2: 3000,
         expenses: [],
         paidBills: { electric: false, wifi: false, rent: false, water: false }
-      }],
+      };
+    }
+
+    function parseCycleYM(cyc) {
+      if (cyc && typeof cyc.year === "number" && typeof cyc.monthIndex === "number") {
+        return { y: cyc.year, m: cyc.monthIndex };
+      }
+      if (cyc && typeof cyc.id === "string" && /^\d{4}-\d{2}$/.test(cyc.id)) {
+        const [y, m] = cyc.id.split("-").map(Number);
+        return { y, m: m - 1 };
+      }
+      const now = new Date();
+      return { y: now.getFullYear(), m: now.getMonth() };
+    }
+
+    function defaultDateForCycle(cyc, view) {
+      const now = today();
+      const { y, m } = parseCycleYM(cyc);
+      const start = cyc.startDate || `${y}-${pad2(m + 1)}-05`;
+      const c2Start = cyc.c2StartDate || `${y}-${pad2(m + 1)}-20`;
+      const nextDate = new Date(y, m + 1, 1);
+      const end = cyc.endDate || `${nextDate.getFullYear()}-${pad2(nextDate.getMonth() + 1)}-04`;
+      if (now >= start && now <= end) return now;
+      return view === "c2" ? c2Start : start;
+    }
+
+    function cutOffFromDate(dateStr) {
+      const day = parseInt((dateStr || "").split("-")[2], 10);
+      if (isNaN(day)) return "c1";
+      return (day >= 5 && day <= 19) ? "c1" : "c2";
+    }
+
+    const DEFAULT_STATE = () => ({
+      updatedAt: "",
+      logo: "",
+      activeCycleId: "2027-01",
+      cycles: [buildCycleObj(2027, 0)],
       vaultDeposits: [],
       vaultSpends: []
     });
@@ -972,16 +1006,26 @@
     $("refreshBtn").onclick = () => { pullCloud(false); toast("Syncing…"); };
     document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $(b.dataset.close).classList.remove("open"));
 
+    // Auto-select Cut-Off when Date changes
+    $("eDate").onchange = e => {
+      if (e.target.value) $("eCut").value = cutOffFromDate(e.target.value);
+    };
+
     $("openExpBtn").onclick = () => {
-      pendingBillKey = null; $("eDesc").value = ""; $("eAmt").value = ""; $("eDate").value = today();
-      if (currentView !== "all") $("eCut").value = currentView;
+      const cyc = activeCycle();
+      const autoDate = defaultDateForCycle(cyc, currentView);
+      pendingBillKey = null;
+      $("eDesc").value = "";
+      $("eAmt").value = "";
+      $("eDate").value = autoDate;
+      $("eCut").value = currentView !== "all" ? currentView : cutOffFromDate(autoDate);
       $("expModal").classList.add("open");
     };
     $("saveExpBtn").onclick = () => {
       const desc = $("eDesc").value.trim(), amount = parseFloat($("eAmt").value);
       if (!desc || isNaN(amount) || amount <= 0) return toast("Enter valid description & amount");
       const cyc = activeCycle();
-      cyc.expenses.push({ id: "e_" + Date.now(), desc, amount, cat: $("eCat").value, cut: $("eCut").value, who: $("eWho").value, date: $("eDate").value || today() });
+      cyc.expenses.push({ id: "e_" + Date.now(), desc, amount, cat: $("eCat").value, cut: $("eCut").value, who: $("eWho").value, date: $("eDate").value || defaultDateForCycle(cyc, currentView) });
       if (pendingBillKey) { cyc.paidBills = cyc.paidBills || {}; cyc.paidBills[pendingBillKey] = true; pendingBillKey = null; }
       $("expModal").classList.remove("open"); render(); pushCloud(); toast("Saved & synced ✨");
     };
@@ -995,8 +1039,10 @@
         else {
           pendingBillKey = key;
           $("eDesc").value = bill.dataset.label.replace(/^[^\w]+/, "").trim();
-          $("eCat").value = bill.dataset.cat; $("eCut").value = bill.dataset.cut;
-          $("eAmt").value = bill.dataset.amt || ""; $("eDate").value = today();
+          $("eCat").value = bill.dataset.cat;
+          $("eCut").value = bill.dataset.cut;
+          $("eAmt").value = bill.dataset.amt || "";
+          $("eDate").value = defaultDateForCycle(cyc, bill.dataset.cut);
           $("expModal").classList.add("open");
         }
         return;
@@ -1014,18 +1060,27 @@
       $("vaultModal").classList.remove("open"); render(); pushCloud(); toast("Recorded 🐷");
     };
 
-    $("addCycleBtn").onclick = () => { $("cLabel").value = ""; $("c1Label").value = ""; $("c2Label").value = ""; $("cycleModal").classList.add("open"); };
-    $("saveCycleBtn").onclick = () => {
-      const label = $("cLabel").value.trim(); if (!label) return toast("Enter a cycle name");
-      const id = "cyc_" + Date.now();
-      state.cycles.push({
-        id, label,
-        c1Label: $("c1Label").value.trim() || "Cut-Off 1 (5th–19th)",
-        c2Label: $("c2Label").value.trim() || "Cut-Off 2 (20th–4th)",
-        poolC1: 10000, poolC2: 10000, rentBudget: 11000, utilBudget: 3000, foodBudgetC1: 3000, foodBudgetC2: 3000,
-        expenses: [], paidBills: { electric: false, wifi: false, rent: false, water: false }
-      });
-      state.activeCycleId = id; $("cycleModal").classList.remove("open"); render(); pushCloud(); toast("Month added!");
+    // ONE-TAP AUTO-GENERATE NEXT MONTHLY CYCLE & CUT-OFFS
+    $("addCycleBtn").onclick = () => {
+      const last = state.cycles[state.cycles.length - 1];
+      const { y, m } = parseCycleYM(last);
+      const nextDate = new Date(y, m + 1, 1);
+      const ny = nextDate.getFullYear();
+      const nm = nextDate.getMonth();
+      const nextId = `${ny}-${pad2(nm + 1)}`;
+      if (state.cycles.some(c => c.id === nextId)) {
+        state.activeCycleId = nextId;
+        render();
+        return toast("Already added — switched to it!");
+      }
+      const nextCycle = buildCycleObj(ny, nm);
+      state.cycles.push(nextCycle);
+      state.activeCycleId = nextCycle.id;
+      currentView = "all";
+      document.querySelectorAll("#viewSeg button").forEach(x => x.classList.toggle("active", x.dataset.view === "all"));
+      render();
+      pushCloud();
+      toast(`Added ${nextCycle.label} ✨`);
     };
 
     $("copySumBtn").onclick = async () => {
